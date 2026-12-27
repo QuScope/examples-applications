@@ -11,10 +11,10 @@ In 01 the estimate and plain sampling differ by 0.84 combined standard errors, a
 
 ## Install
 
-Python >= 3.11. 0.3.0 is tagged on GitHub and is not on PyPI.
+Python >= 3.11.
 
 ```bash
-pip install "quscope[viz] @ git+https://github.com/QuScope/QuScope.git@v0.3.0"
+pip install "quscope[viz]==0.3.0"
 ```
 
 ## Planned examples
