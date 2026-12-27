@@ -13,10 +13,10 @@ The notebook compares the sampled map with three noiseless controls. The circuit
 Python >= 3.11.
 
 ```bash
-pip install "quscope[viz] @ git+https://github.com/QuScope/QuScope.git@dev-eels" notebook
+pip install "quscope[viz] @ git+https://github.com/QuScope/QuScope.git" notebook
 ```
 
-`dev-eels` is the development branch ([QuScope PR #38](https://github.com/QuScope/QuScope/pull/38)). Once it is merged, drop `@dev-eels`.
+This installs the `main` branch, which carries 0.4.0.dev0 since [QuScope PR #38](https://github.com/QuScope/QuScope/pull/38).
 
 ## More EELS examples
 
