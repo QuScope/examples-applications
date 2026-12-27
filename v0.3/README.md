@@ -19,30 +19,26 @@ pip install "quscope[viz]==0.3.0"
 
 ## Planned examples
 
-The plan below was written before the release. CBED is not in 0.3.0; the frozen-phonon items now have `quscope.frozen_phonon` to build on.
+None of these is written. The status column says what QuScope 0.4.0 provides for each.
 
-### Scope
-
-**CBED first.** Convergent-beam electron diffraction is the first new technique, built on the multislice circuits that already exist in v0.2. SAED, nanobeam diffraction, Kikuchi and EBSD are not planned.
-
-**Thermal vibrations through the whole stack.** Frozen-phonon configurations and thermal diffuse scattering (TDS) become an option wherever the simulation is multislice, to get closer to real specimens (compare abTEM's `FrozenPhonons`): CTEM, STEM (HAADF and ADF are dominated by TDS), and CBED. The module `quantum_frozen_phonon` is experimental in 0.2 and is the starting point.
-
-**Not in v0.3.** The Bloch-wave eigensolver (`quantum_bloch_wave`, QPE) moves to the next version: it is about the fundamental physics of scattering rather than image simulation.
-
-### Candidates
-
-| example | what it shows | reference |
-|---|---|---|
-| CBED of SrTiO3 [001] | CBED pattern from the quantum multislice, thickness series | abTEM `PixelatedDetector` |
-| frozen-phonon STEM of SrTiO3 | HAADF and ADF with thermal vibrations, convergence with the number of configurations | abTEM `FrozenPhonons` |
-| CBED with TDS | diffuse background of the CBED pattern from frozen-phonon averaging | abTEM |
-| thermal vibrations in CTEM | frozen-phonon CTEM image | abTEM |
-
-QuScope notebooks to start from: `08_fully_quantum_tem_advanced`, `09_quantum_multislice_circuit_test`, `12_quantum_diffraction`, `13_bloch_wave_and_frozen_phonon` (in `docs/notebooks` of the QuScope repo; the frozen-phonon part only).
+| example | what it shows | reference | status in QuScope 0.4.0 |
+|---|---|---|---|
+| CBED of SrTiO3 [001] | CBED pattern, thickness series | abTEM `PixelatedDetector` | `simulate_cbed` uses a Bloch-wave or single-slice exit wave; there is no multislice CBED circuit |
+| frozen-phonon STEM of SrTiO3 | HAADF and ADF with thermal vibrations, convergence with the number of configurations | abTEM `FrozenPhonons` | `estimate_mean` covers plane-wave illumination only |
+| CBED with TDS | diffuse background of the CBED pattern from frozen-phonon averaging | abTEM | needs both rows above |
+| thermal vibrations in CTEM | frozen-phonon CTEM image | abTEM | `DetectorSignal.potentials` gives slice potentials of displaced atoms for `QuantumMultisliceCircuit` |
 
 Notebook 13 in [`../v0.2`](../v0.2) has no thermal scattering, so its absolute HAADF and ADF levels are idealised; the second example above is its direct follow-up.
 
-Image analysis (encoding, filters, denoising) and EELS analysis (QRLD, QKKT, low-loss, core-loss) were listed as "coming soon" in the old README and are not scheduled. EELS simulation starts in [v0.4](../v0.4).
+QuScope notebooks to start from, in `notebooks/` of the QuScope repo: `08_multislice_circuit` and `11_bloch_wave`.
+
+Not planned:
+
+* Nanobeam diffraction, Kikuchi and EBSD patterns. QuScope 0.4.0 removed them.
+* SAED as a separate example.
+* Image analysis (encoding, filters, denoising) and EELS analysis (QRLD, QKKT), which the old README listed as "coming soon".
+
+EELS simulation starts in [v0.4](../v0.4).
 
 ## Writing a notebook
 

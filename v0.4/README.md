@@ -16,6 +16,14 @@ Python >= 3.11.
 pip install "quscope[viz]==0.4.0"
 ```
 
+## Paper
+
+The circuit framework that QuScope builds on is published in:
+
+S. D. Lam and R. dos Reis, [*Quantum Algorithm Framework for Phase-Contrast Transmission Electron Microscopy Image Simulation*](https://doi.org/10.1103/q66t-dmrf), APS Open Science (2026), doi:10.1103/q66t-dmrf ([arXiv:2602.13438](https://arxiv.org/abs/2602.13438)).
+
+It covers phase-contrast imaging. The EELS module in this folder is not described there.
+
 ## More EELS examples
 
 The QuScope repository has scripts for the tools in `quscope.eels.experimental`, whose names and signatures may change between releases: `examples/eels_ladder.py`, `eels_ramsey.py`, `eels_scan_replay.py`, `eels_directional.py`, `eels_kagome.py` and `eels_hall_surface.py`. Its `docs/eels.md` describes each one.
