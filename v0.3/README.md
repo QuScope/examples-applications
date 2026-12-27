@@ -1,8 +1,27 @@
-# v0.3: in preparation
+# v0.3: examples for QuScope 0.3.0
 
-QuScope 0.3 is not released and its scope is not final. This folder collects what the examples will cover and how a notebook should be written, so new examples can land as the features stabilise.
+QuScope 0.3.0 (December 2026) adds frozen-phonon averages with an error bar, the MoSe2 material and atomic potentials taken from abTEM.
 
-## Scope
+| notebook | topic | written for QuScope |
+|---|---|---|
+| `01_frozen_phonon_average` | thermal average of an annular-detector signal for 40.8 A of gold with `estimate_mean`, checked against 600 plain frozen-phonon runs; lower bound on quantum circuit calls (about 1.5 min) | 0.3.0 |
+| `02_mose2_ctem` | MoSe2 and MoS2 monolayers through the same phase-contrast circuit (12 qubits), checked against the classical FFT calculation | 0.3.0 |
+
+In 01 the estimate and plain sampling differ by 0.84 combined standard errors, and the estimate costs 899 full-grid runs where plain sampling needs 2,176 for the same tolerance. In 02 the quantum and classical images agree to 5e-15, and the Se2 column carries 1.62 times the projected potential of the Mo column (0.94 for S2).
+
+## Install
+
+Python >= 3.11. 0.3.0 is tagged on GitHub and is not on PyPI.
+
+```bash
+pip install "quscope[viz] @ git+https://github.com/QuScope/QuScope.git@v0.3.0"
+```
+
+## Planned examples
+
+The plan below was written before the release. CBED is not in 0.3.0; the frozen-phonon items now have `quscope.frozen_phonon` to build on.
+
+### Scope
 
 **CBED first.** Convergent-beam electron diffraction is the first new technique, built on the multislice circuits that already exist in v0.2. SAED, nanobeam diffraction, Kikuchi and EBSD are not planned.
 
@@ -10,7 +29,7 @@ QuScope 0.3 is not released and its scope is not final. This folder collects wha
 
 **Not in v0.3.** The Bloch-wave eigensolver (`quantum_bloch_wave`, QPE) moves to the next version: it is about the fundamental physics of scattering rather than image simulation.
 
-## Planned examples
+### Candidates
 
 | example | what it shows | reference |
 |---|---|---|
@@ -23,7 +42,7 @@ QuScope notebooks to start from: `08_fully_quantum_tem_advanced`, `09_quantum_mu
 
 Notebook 13 in [`../v0.2`](../v0.2) has no thermal scattering, so its absolute HAADF and ADF levels are idealised; the second example above is its direct follow-up.
 
-Image analysis (encoding, filters, denoising) and EELS analysis (QRLD, QKKT, low-loss, core-loss) were listed as "coming soon" in the old README and are not scheduled.
+Image analysis (encoding, filters, denoising) and EELS analysis (QRLD, QKKT, low-loss, core-loss) were listed as "coming soon" in the old README and are not scheduled. EELS simulation starts in [v0.4](../v0.4).
 
 ## Writing a notebook
 
