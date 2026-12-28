@@ -8,8 +8,8 @@ Website: https://quscope.github.io · Docs: https://quscope.readthedocs.io
 
 | folder | QuScope | status | contents |
 |---|---|---|---|
-| [`v0.4/`](v0.4) | 0.4.0 | **current** | momentum-resolved EELS of a Hubbard chain vs exact diagonalization |
-| [`v0.3/`](v0.3) | 0.3.0 | released | frozen-phonon average vs plain sampling, MoSe2 and MoS2 CTEM, notebook template |
+| [`v0.4/`](v0.4) | 0.4.0 | **current** | momentum-resolved EELS of a Hubbard chain; CTEM, CTF, multislice and STEM examples |
+| [`v0.3/`](v0.3) | 0.3.0 | released | frozen-phonon averages, MoSe2 and MoS2 CTEM, thermal CTEM, CBED and STEM of SrTiO3 vs abTEM, notebook template |
 | [`v0.2/`](v0.2) | 0.2.0 and 0.2.1 | released | CTEM and STEM pipelines, CTF, Si3N4 multislice, SrTiO3 STEM imaging vs abTEM |
 | [`v0.1/`](v0.1) | 0.1.x | archived | first tutorials, paper example and legacy notebooks |
 
@@ -19,8 +19,8 @@ Each folder has its own README with the notebook list, the QuScope version each 
 
 ```
 examples-applications/
-├── v0.4/    1 notebook (EELS)
-├── v0.3/    2 notebooks, 00_template.ipynb
+├── v0.4/    11 notebooks (01, 10, 11 EELS; 02-09 imaging)
+├── v0.3/    5 notebooks, 00_template.ipynb
 ├── v0.2/    8 notebooks (01-10, 12, 13), figures/ (reference outputs)
 ├── v0.1/    notebooks, legacy/, datasets/
 ├── LICENSE.txt
